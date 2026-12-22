@@ -1,0 +1,13 @@
+[
+  { "id": "roboracer-3", "title": "IFAC RoboRacer 대회 주행", "seconds": 210 },
+  { "id": "manipulator", "title": "로봇팔 블록 옮기기", "seconds": 31, "portrait": true },
+  { "id": "erp42-cones", "title": "ERP42 콘 회피 주행", "seconds": 12 },
+  { "id": "ai-mobility", "title": "AI 모빌리티 챌린지 시뮬레이션", "seconds": 347 },
+  { "id": "ride-on", "title": "아동용 전동차 자율주행", "seconds": 26 },
+  { "id": "roboracer-1", "title": "RoboRacer 코너 주행", "seconds": 19 },
+  { "id": "capstone-ai", "title": "인하대 캡스톤 트랙 주행", "seconds": 85, "portrait": true },
+  { "id": "roboracer-practice", "title": "RoboRacer 실내 연습", "seconds": 53 },
+  { "id": "erp42-outdoor", "title": "ERP42 야간 실외 주행", "seconds": 36 },
+  { "id": "capstone-drive", "title": "인하대 캡스톤 주행 데이터", "seconds": 71 },
+  { "id": "roboracer-2", "title": "IFAC RoboRacer 대회 현장", "seconds": 6 }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "erp42",
+    "team": "driving",
+    "title": "ERP42 자율주행",
+    "image": "erp42",
+    "alt": "실내 주행 코스의 ERP42 차량",
+    "gallery": [
+      {
+        "image": "erp42-outdoor",
+        "alt": "야외에서 주행 테스트 중인 ERP42"
+      },
+      {
+        "image": "calibration",
+        "alt": "체커보드를 이용한 카메라와 라이다 좌표 보정"
+      },
+      {
+        "image": "events/erp42-field",
+        "alt": "교외 도로에서 센서를 장착한 ERP42를 점검하는 팀원들"
+      },
+      {
+        "image": "events/erp42-race",
+        "alt": "전국대회에 출전한 18번 ERP42 차량"
+      }
+    ],
+    "links": [],
+    "highlights": [
+      "카메라 4대와 3D 라이다 간 좌표계 보정",
+      "GPS 경로 추종 및 장애물 회피 주행 시험"
+    ]
+  },
+  {
+    "id": "ride-on",
+    "team": "driving",
+    "title": "아동용 전동차 자율주행",
+    "image": "ride-on",
+    "alt": "카메라와 노트북을 장착한 아동용 전동차",
+    "gallery": [
+      {
+        "image": "ride-on-track",
+        "alt": "실내 도로에서 시험 중인 전동차"
+      }
+    ],
+    "links": [
+      {
+        "label": "시뮬레이터 코드",
+        "url": "https://github.com/UNITA2026/unita_minicar_sim_ws"
+      },
+      {
+        "label": "주행 실습 영상",
+        "url": "https://www.youtube.com/watch?v=2VR7mfooOVU"
+      }
+    ],
+    "highlights": [
+      "카메라와 노트북을 장착한 전동차 제작",
+      "ROS 2와 Gazebo 기반 주행 시뮬레이터 구축",
+      "차선 인식, 경로 계획, 차량 제어 실습",
+      "카메라 영상 보정 및 실내 트랙 주행 시험"
+    ]
+  },
+  {
+    "id": "v2v",
+    "title": "차량 6대의 협력 자율주행",
+    "image": "crossing",
+    "alt": "교차로를 통과하며 통신하는 미니카를 표현한 모형도",
+    "links": [
+      {
+        "label": "협력 주행 영상",
+        "url": "https://www.youtube.com/watch?v=7pcsYJiWP84"
+      },
+      {
+        "label": "대회 소식",
+        "url": "/news/kaist-mobility"
+      }
+    ],
+    "team": "driving",
+    "highlights": [
+      "차량 6대 간 무선 통신 기반 협력 주행",
+      "차량별 경로 생성 및 추종 알고리즘 구현"
+    ],
+    "gallery": [
+      {
+        "image": "events/kaist-track",
+        "alt": "KAIST 모빌리티 챌린지의 미니어처 도로와 교차로"
+      }
+    ]
+  },
+  {
+    "id": "fusion",
+    "title": "라이다와 카메라 센서 융합",
+    "image": "sensors",
+    "alt": "차량의 라이다와 카메라가 전방 장애물을 감지하는 원리",
+    "links": [
+      {
+        "label": "팀 프로젝트 기록",
+        "url": "https://github.com/UNITA2026/Team_project_UNITA_2026_01_09"
+      },
+      {
+        "label": "센서 실습 자료",
+        "url": "https://github.com/UNITA2026/perception_basic_eduaction_UNITA_2026"
+      }
+    ],
+    "team": "driving",
+    "highlights": [
+      "카메라 객체 탐지 및 라이다 거리 측정",
+      "카메라 영상에 라이다 스캔 데이터 투영"
+    ]
+  },
+  {
+    "id": "pouring",
+    "team": "manipulation",
+    "title": "양팔 급수 보조 로봇",
+    "image": "events/pac-pouring",
+    "alt": "컵과 물병을 잡은 피지컬 AI 챌린지 출전 로봇",
+    "links": [
+      {
+        "label": "피지컬 AI 챌린지 수상 소식",
+        "url": "/news/physical-ai-challenge"
+      }
+    ],
+    "highlights": [
+      "ACT 기반 양팔 동작 모방학습",
+      "음성 명령에 따른 컵 고정 및 물 따르기"
+    ]
+  },
+  {
+    "id": "imitation",
+    "team": "manipulation",
+    "title": "SO-101 로봇팔 모방학습",
+    "image": "events/so101",
+    "alt": "SO-101 로봇팔로 블록 이동을 실습하는 팀원들",
+    "links": [],
+    "highlights": [
+      "리더 로봇팔로 블록 이동 시연 데이터 수집",
+      "실제 로봇팔에서 ACT와 SmolVLA 성능 비교"
+    ]
+  }
+]

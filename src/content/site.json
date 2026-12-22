@@ -1,0 +1,10 @@
+{
+  "applyUrl": "",
+  "featuredProjects": ["erp42", "ride-on", "pouring"],
+  "newsLimit": 4,
+  "pinnedNews": [],
+  "teams": {
+    "driving": "자율주행",
+    "manipulation": "로봇팔"
+  }
+}

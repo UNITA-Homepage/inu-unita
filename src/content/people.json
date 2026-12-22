@@ -1,0 +1,118 @@
+{
+  "destinations": [
+    {
+      "image": "people/hyundai.png",
+      "name": "현대자동차 연구원"
+    },
+    {
+      "image": "people/hanyang.png",
+      "name": "한양대학교 대학원"
+    },
+    {
+      "image": "people/kitech.svg",
+      "name": "한국생산기술연구원"
+    }
+  ],
+  "photos": [
+    {
+      "image": "events/roboracer-team",
+      "alt": "부산 벡스코 RoboRacer 대회에 참가한 UNITA 팀"
+    },
+    {
+      "image": "people/team",
+      "alt": "실내 주행 트랙에서 아동용 전동차를 조립하는 UNITA 팀"
+    },
+    {
+      "image": "events/roboracer-pit",
+      "alt": "대회장에서 미니카를 점검하는 UNITA 부원들"
+    },
+    {
+      "image": "people/sensors",
+      "alt": "센서 실습에 참여한 UNITA 부원들"
+    },
+    {
+      "image": "people/seminar",
+      "alt": "주차별 학습 내용을 발표하는 UNITA 세미나"
+    },
+    {
+      "image": "people/ros",
+      "alt": "ROS 2 기초 교육 중인 부원들"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "hyundai-alumnus",
+      "author": "한주형",
+      "portrait": "hyundai-alumnus.jpg",
+      "portraitScale": 1.25,
+      "affiliation": "현대자동차 연구원",
+      "quote": "UNITA 회장과 인지팀장을 맡으며 센서 융합과 장애물 인지 기술을 실제 차량에 적용했습니다. 국내외 대회에서는 주행 문제의 원인을 찾아 알고리즘을 개선했습니다. 이 경험이 현대자동차 R&D 자율주행/자율주차 설계 및 시스템 개발 직무에 합격하는 데 큰 도움이 됐습니다."
+    },
+    {
+      "id": "hanyang-alumnus",
+      "author": "김형진",
+      "portrait": "hanyang-alumnus.jpg",
+      "affiliation": "한양대학교 대학원",
+      "quote": "UNITA 회장과 자율주행팀 리더로 활동했습니다. 로보컵에서는 팀장으로서 동료들과 함께 로봇의 자율주행, 물체 인식, 정밀 조작을 구현해 2026년 스마트 제조 부문 세계 1위에 올랐습니다. 이 경험을 바탕으로 한양대학교 석박사통합과정에서 강화학습과 지능형 로보틱스를 연구하고 있습니다."
+    },
+    {
+      "id": "lee-wonjong",
+      "author": "이원종",
+      "portrait": "lee-wonjong.webp",
+      "portraitScale": 1.2,
+      "affiliation": "한국생산기술연구원",
+      "quote": "UNITA에서 과학축제 부스를 운영하고 RoboRacer 등 여러 프로젝트에 참여했습니다. 주행 상황에 맞는 판단과 제어 알고리즘을 선택하고 개선하는 경험을 쌓았습니다."
+    }
+  ],
+  "advisor": {
+    "name": "이명훈",
+    "lab": "지능제어 및 기계학습 연구실",
+    "profile": "https://mhlee-icml.github.io/professor/"
+  },
+  "groups": [
+    {
+      "title": "IFAC RoboRacer 참가팀",
+      "names": [
+        "한주형",
+        "성현영",
+        "김석진",
+        "박근호",
+        "윤지윤",
+        "이다빈",
+        "장동혁",
+        "김민성",
+        "윤제호",
+        "이원종",
+        "임상현",
+        "정규민",
+        "이주은",
+        "이혜령",
+        "하태호"
+      ],
+      "link": "/news/ifac-roboracer-2026"
+    },
+    {
+      "title": "2026 피지컬 AI 챌린지 참가팀",
+      "names": [
+        "강민수",
+        "봉진아",
+        "김형수",
+        "강남규",
+        "윤준서"
+      ],
+      "link": "/news/physical-ai-challenge"
+    },
+    {
+      "title": "제1회 KAIST 모빌리티 챌린지 참가팀",
+      "names": [
+        "이기현",
+        "정우진",
+        "한다인",
+        "송준상",
+        "조재민",
+        "이다빈"
+      ],
+      "link": "/news/kaist-mobility"
+    }
+  ]
+}
