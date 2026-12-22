@@ -11,8 +11,9 @@ type MemberReview = {
   author?: string
   portrait: string
   portraitScale?: number
+  portraitOrigin?: string
   cohort?: string
-  affiliation: string
+  affiliation?: string
   quote?: string
 }
 
@@ -109,13 +110,13 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
                 <figure>
                   <div className="portrait">
                     <img src={'/images/people/' + review.portrait} alt="" loading="lazy" width="420" height="540"
-                      style={{ scale: review.portraitScale }} />
+                      style={{ scale: review.portraitScale, transformOrigin: review.portraitOrigin }} />
                   </div>
                   {review.quote && <blockquote>“{review.quote}”</blockquote>}
                   <figcaption>
                     {review.author && <strong>{review.author}</strong>}
                     {review.cohort && <span>{review.cohort}</span>}
-                    <p>{review.affiliation}</p>
+                    {review.affiliation && <p>{review.affiliation}</p>}
                   </figcaption>
                 </figure>
               </article>

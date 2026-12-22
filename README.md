@@ -103,7 +103,7 @@ Vercel 프로젝트의 루트는 이 저장소의 최상위 폴더입니다. `ve
 [src/content/people.json](src/content/people.json)에 지도교수, 활동별 참가 명단, 진로, 사진, 후기를 관리합니다. 명단은 해당 활동의 기록이며 재학이나 졸업 여부를 뜻하지 않습니다.
 
 - `photos`는 사진 경로와 대체 텍스트를 담습니다. `image`는 `public/images/` 아래에서 확장자를 뺀 경로입니다.
-- `reviews`에는 주소에 사용할 고유한 `id`, 사진 파일명(`portrait`), 소속(`affiliation`)을 넣습니다. 공개용 이름(`author`), 기수(`cohort`), 후기(`quote`)는 자료가 있을 때만 추가합니다. 인물 사진은 `public/images/people/`에 넣고 확장자를 포함한 파일명을 적습니다. 화면에서 세로 7:9 비율로 표시하며 `portraitScale`로 사진별 확대 배율을 조절할 수 있습니다.
+- `reviews`에는 주소에 사용할 고유한 `id`와 사진 파일명(`portrait`)을 넣습니다. 공개용 이름(`author`), 소속(`affiliation`), 기수(`cohort`), 후기(`quote`)는 공개할 항목만 추가합니다. 인물 사진은 `public/images/people/`에 넣고 확장자를 포함한 파일명을 적습니다. 화면에서 세로 7:9 비율로 표시하며 `portraitScale`로 확대 배율을, `portraitOrigin`으로 확대 기준점(예시 `"50% 43%"`)을 조절할 수 있습니다.
 - 후기는 배열 순서대로 데스크톱에서 두 명, 760px 이하에서 한 명씩 표시됩니다. 더 볼 후기가 있으면 일시정지 버튼이 화면에 보이는 동안 10초마다 한 명씩 넘어갑니다. 자동 재생과 좌우 이동은 후기 아래 버튼으로 조작합니다. `reviews`가 비어 있으면 후기 영역을 숨깁니다.
 - `groups`의 `names`에는 참가자 이름을 표시할 순서대로 적습니다. 한 줄에 다섯 명씩 전원을 표시합니다. `link`에는 관련 기사 주소를 넣습니다.
 - `destinations`의 `image`에는 `public/images/`를 기준으로 확장자까지 포함한 경로를 적습니다. 진로 사례에는 [현대자동차](https://www.hyundai.com/kr/ko/info/ci), [한양대학교](https://www.hanyang.ac.kr/ko/web/www/logo-application), [한국생산기술연구원](https://www.kitech.re.kr/introduce/ci)의 로고를 사용합니다. 공개 전 [한양대학교 UI 안내](https://www.hanyang.ac.kr/symbol-logo)의 디자인경영센터 협의 관련 문구를 확인하세요.
