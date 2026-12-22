@@ -27,6 +27,13 @@ export type Story = {
   related?: string
 }
 
+export const sections = ['Home', 'People', 'Project', 'News', 'Footage', 'Apply']
+export const pageSizes = { news: 8, project: 6 }
+
+export function archivePath(section: keyof typeof pageSizes, page: number) {
+  return '/' + section + '/all' + (page > 1 ? '/page/' + page : '')
+}
+
 export const projects: Project[] = projectData
 export const teams: Record<string, string> = site.teams
 export const stories: Story[] = [...news].sort((a, b) => b.date.localeCompare(a.date))

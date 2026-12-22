@@ -5,12 +5,10 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { Home } from './Home'
 import { Footage, FootageArchive } from './Footage'
 import { Video } from './Video'
-import { featuredProjects, projects, projectPath, stories } from './content'
+import { featuredProjects, projects, projectPath, sections } from './content'
 import { Archive } from './Archive'
 import { Apply, Article, News, NotFound, People, ProjectDetail, Projects } from './Pages'
-
-const sections = ['Home', 'People', 'Project', 'News', 'Footage', 'Apply']
-const archives: Record<string, string> = { '/project/all': '전체 프로젝트', '/news/all': '전체 뉴스', '/footage/all': '전체 영상' }
+import { Seo } from './Seo'
 
 // The URL tracks the last menu selection, not the section reached by scrolling.
 // Restore before the header and project rail measure their active sections.
@@ -20,12 +18,7 @@ function PagePosition({ section }: { section?: string }) {
   const positions = useRef(new Map<string, { top: number; focus?: HTMLAnchorElement | string }>())
 
   useLayoutEffect(() => {
-    const { pathname, hash, key, state } = location
-    const story = stories.find(item => '/news/' + item.slug === pathname)
-    const project = projects.find(item => '/project/' + item.id === pathname)
-    const name = story?.title ?? project?.title ?? archives[pathname] ?? section ?? 'UNITA'
-    document.title = name === 'UNITA' ? 'UNITA | 인천대학교 자율주행 & 로보틱스 동아리' : name + ' | UNITA'
-
+    const { hash, key, state } = location
     const anchor = hash === '#simulation' ? 'ride-on' : hash.slice(1)
     const root = document.getElementById(section?.toLowerCase() ?? 'main')!
     const item = anchor && root.querySelector<HTMLElement>('#' + CSS.escape(anchor))
@@ -179,6 +172,7 @@ export function App() {
   const section = archived ? undefined : pathname === '/' ? 'Home' : menu
   return (
     <>
+      <Seo />
       <a className="skip" href="#main">본문으로 건너뛰기</a>
       <PagePosition section={section} />
       <Navigation section={section} />
@@ -189,8 +183,10 @@ export function App() {
         {!section && <Routes>
           <Route path="/footage/all" element={<FootageArchive />} />
           <Route path="/news/all" element={<Archive section="news" />} />
+          <Route path="/news/all/page/:page" element={<Archive section="news" />} />
           <Route path="/news/:slug" element={<Article />} />
           <Route path="/project/all" element={<Archive section="project" />} />
+          <Route path="/project/all/page/:page" element={<Archive section="project" />} />
           <Route path="/project" element={<Navigate to={'/project/' + id} replace />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/project/manipulation" element={<Navigate to={projectPath('pouring')} replace />} />
@@ -201,7 +197,7 @@ export function App() {
       <footer className="page-width">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link to="/" aria-label="맨 위로"><img src="/images/logo.webp" alt="UNITA" width="130" height="30" /></Link>
-          <p>인천대학교 자율주행 &amp; 로보틱스 동아리</p>
+          <p>인천대 자율주행 동아리 UNITA</p>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm">
           <p lang="en">© 2026 UNITA. All rights reserved.</p>

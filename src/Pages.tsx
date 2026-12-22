@@ -132,7 +132,7 @@ export function ProjectDetail() {
 
 export function StoryList({ items, archive = false }: { items: Story[]; archive?: boolean }) {
   const location = useLocation()
-  const listUrl = archive ? '/news/all' + location.search : '/news'
+  const listUrl = archive ? location.pathname + location.search : '/news'
   const Heading = archive ? 'h2' : 'h3'
   return (
     <ul className="stories">

@@ -94,16 +94,17 @@ export function Home() {
     <>
       <section ref={hero} className="hero" aria-label="동아리 소개">
         <div className="hero-copy">
-          <motion.div style={reduced ? {} : { y, opacity: fade }}
-            initial={reduced ? false : { filter: 'blur(10px)' }}
-            animate={{ filter: 'blur(0px)' }} transition={{ duration: .54, ease: 'easeOut' }}>
-          <p className="university" lang="en">Incheon National University</p>
-          <h1><img src="/images/wordmark.webp" width="1256" height="248" alt="UNITA" /></h1>
-          <p className="subtitle">인천대학교 자율주행 &amp; 로보틱스 동아리</p>
-          <Link className="watch" aria-haspopup="dialog" to="/?video=unita-driving" state={{ videoFrom: key }}>
-            <span><PlayIcon weight="fill" aria-hidden /></span>
-            주행 영상 보기
-          </Link>
+          <motion.div style={reduced ? {} : { y, opacity: fade }}>
+            <p className="university" lang="en">Incheon National University</p>
+            <h1>
+              <img src="/images/wordmark.webp" width="1256" height="248" alt="" />
+              <span className="sr-only">UNITA </span>
+              <span className="subtitle">인천대학교 자율주행 &amp; 로보틱스 동아리</span>
+            </h1>
+            <Link className="watch" aria-haspopup="dialog" to="/?video=unita-driving" state={{ videoFrom: key }}>
+              <span><PlayIcon weight="fill" aria-hidden /></span>
+              주행 영상 보기
+            </Link>
           </motion.div>
         </div>
         <Background paused={paused || watching} onToggle={() => setPaused(value => !value)} />

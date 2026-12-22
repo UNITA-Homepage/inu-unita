@@ -17,7 +17,6 @@ type MemberReview = {
 }
 
 const interval = 10_000
-const mobile = window.matchMedia('(max-width: 760px)')
 const offset = 'translateX(calc(-1 * var(--stride)))'
 const number = (n: number) => String(n).padStart(2, '0')
 
@@ -28,7 +27,7 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
   const lastLink = useRef(linked)
   const lastCursor = useRef(cursor)
   const { index, direction } = cursor
-  const [compact, setCompact] = useState(mobile.matches)
+  const [compact, setCompact] = useState(false)
   const reduce = useReducedMotion()
   const [paused, setPaused] = useState(Boolean(reduce))
   const pauseButton = useRef<HTMLButtonElement>(null)
@@ -42,7 +41,8 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
     lastLink.current = linked
   }, [linked])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const mobile = window.matchMedia('(max-width: 760px)')
     const update = () => setCompact(mobile.matches)
     update()
     mobile.addEventListener('change', update)

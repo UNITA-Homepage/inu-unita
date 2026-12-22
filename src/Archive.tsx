@@ -1,19 +1,19 @@
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
-import { projects, stories, teams, type Project } from './content'
-import { StoryList } from './Pages'
+import { archivePath, pageSizes, projects, stories, teams, type Project } from './content'
+import { NotFound, StoryList } from './Pages'
 import { ArchiveReturn } from './BackLink'
 
 function ProjectGrid({ items }: { items: Project[] }) {
-  const { search } = useLocation()
+  const { pathname, search } = useLocation()
   return (
     <ul className="project-grid">
       {items.map(project => (
         <li key={project.id}>
           <Link id={'project-card-' + project.id} to={'/project/' + project.id}
-            state={{ origin: { url: '/project/all' + search, label: '전체 프로젝트' } }}>
+            state={{ origin: { url: pathname + search, label: '전체 프로젝트' } }}>
             <div className="project-thumb">
               <img alt={project.alt} src={'/images/' + project.image + '.webp'} loading="lazy" />
             </div>
@@ -28,6 +28,7 @@ function ProjectGrid({ items }: { items: Project[] }) {
 
 export function Archive({ section }: { section: 'project' | 'news' }) {
   const [query] = useSearchParams()
+  const { page: pageParam } = useParams()
   const isProject = section === 'project'
   const title = isProject ? 'Project' : 'News'
   const filterKey = isProject ? 'team' : 'category'
@@ -36,17 +37,19 @@ export function Archive({ section }: { section: 'project' | 'news' }) {
   const filter = filters.includes(selected) ? selected : ''
   const matchingProjects = projects.filter(item => !filter || item.team === filter)
   const matchingNews = stories.filter(item => !filter || item.category === filter)
-  const pageSize = isProject ? 6 : 8
+  const pageSize = pageSizes[section]
   const total = isProject ? matchingProjects.length : matchingNews.length
   const pages = Math.max(1, Math.ceil(total / pageSize))
-  const page = Math.min(pages, Math.max(1, Math.trunc(Number(query.get('page'))) || 1))
+  const requested = Number(pageParam ?? query.get('page'))
+  const page = Math.min(pages, Math.max(1, Math.trunc(requested) || 1))
+  if (pageParam && (page < 2 || pageParam !== String(page))) return <NotFound />
   const start = (page - 1) * pageSize
 
   function url(value: string, targetPage = 1) {
-    const params = new URLSearchParams()
-    if (value) params.set(filterKey, value)
+    if (!value) return archivePath(section, targetPage)
+    const params = new URLSearchParams({ [filterKey]: value })
     if (targetPage > 1) params.set('page', String(targetPage))
-    return '/' + section + '/all' + (params.size ? '?' + params : '')
+    return archivePath(section, 1) + '?' + params
   }
 
   return (

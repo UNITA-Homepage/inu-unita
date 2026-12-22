@@ -31,7 +31,8 @@ export function BackLink({ section, list = false }: { section: 'News' | 'Project
   const { state } = useLocation()
   const root = '/' + section.toLowerCase()
   const origin: Origin | undefined = state?.origin
-  const fromList = origin?.url === root || origin?.url.split('?')[0] === root + '/all'
+  const path = origin?.url.split('?')[0]
+  const fromList = path === root || path === root + '/all' || path?.startsWith(root + '/all/page/')
   const back = !list || fromList ? origin : undefined
   const url = back?.url ?? root + '/all'
   const onReturn = useReturnToOrigin(url)
