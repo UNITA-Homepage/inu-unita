@@ -14,7 +14,8 @@ import {
 function Resource({ url, label, origin }: { url: string; label: string; origin?: Origin }) {
   const external = url.startsWith('https://')
   const onReturn = useReturnToOrigin(url)
-  const id = origin && !external ? ('related' + origin.url + url).replace(/[\/#]/g, '-') : undefined
+  // Keep /project#id and /project/id distinct while the home page stays mounted.
+  const id = origin && !external ? `related:${origin.url}:${url}` : undefined
   return (
     <Link to={url} id={id} onClick={onReturn} state={external ? undefined : { origin }}
       className="resource" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>

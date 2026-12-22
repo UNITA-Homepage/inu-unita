@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { PauseIcon } from '@phosphor-icons/react/dist/csr/Pause'
@@ -31,13 +31,11 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
   const [compact, setCompact] = useState(mobile.matches)
   const reduce = useReducedMotion()
   const [paused, setPaused] = useState(Boolean(reduce))
-  const section = useRef<HTMLElement>(null)
+  const pauseButton = useRef<HTMLButtonElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const inView = useInView(section, { amount: .35 })
   const visible = compact ? 1 : 2
   const count = reviews.length
   const canMove = count > visible
-  const playing = canMove && !paused && inView
 
   useLayoutEffect(() => {
     if (linked !== lastLink.current && linked >= 0) setCursor({ index: linked, direction: 0 })
@@ -57,19 +55,27 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
   }, [canMove, count])
 
   useEffect(() => {
-    if (!playing) return
+    const button = pauseButton.current
+    if (!button || paused) return
     let timer: number
+    let visible = false
     const schedule = () => {
       window.clearTimeout(timer)
-      if (!document.hidden) timer = window.setTimeout(() => move(1), interval)
+      if (visible && !document.hidden) timer = window.setTimeout(() => move(1), interval)
     }
-    schedule()
+    // Give readers a full interval with the pause button clear of the fixed header.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .99
+      schedule()
+    }, { threshold: .99, rootMargin: '-120px 0px 0px' })
+    observer.observe(button)
     document.addEventListener('visibilitychange', schedule)
     return () => {
+      observer.disconnect()
       window.clearTimeout(timer)
       document.removeEventListener('visibilitychange', schedule)
     }
-  }, [playing, index, move])
+  }, [paused, index, move])
 
   // Keep the departing card next to the incoming pair, including at the wrap.
   // The single grid row reserves the height of the longest review.
@@ -88,7 +94,7 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
 
   if (!count) return null
   return (
-    <section ref={section} className="reviews" aria-label="활동 후기" data-enter=""
+    <section className="reviews" aria-label="활동 후기" data-enter=""
       onKeyDown={event => {
         if (event.key === 'ArrowLeft') move(-1)
         if (event.key === 'ArrowRight') move(1)
@@ -124,7 +130,7 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
             <span className="sr-only">{reviews[index].author ?? reviews[index].affiliation}</span>
           </span>
           <button type="button" aria-label="이전 후기" onClick={() => move(-1)}><ArrowLeftIcon aria-hidden /></button>
-          <button type="button" className="review-play" aria-label={paused ? '후기 자동 재생' : '후기 자동 재생 일시정지'}
+          <button ref={pauseButton} type="button" className="review-play" aria-label={paused ? '후기 자동 재생' : '후기 자동 재생 일시정지'}
             onClick={() => setPaused(value => !value)}>
             {paused ? <PlayIcon weight="fill" aria-hidden /> : <PauseIcon weight="fill" aria-hidden />}
           </button>

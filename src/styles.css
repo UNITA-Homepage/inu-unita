@@ -29,6 +29,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline-offset: 5px;
 }
 [tabindex="-1"]:focus { outline: none; }
+main :is(a, button, input) { scroll-margin-top: calc(var(--nav) + 10px); }
+.project-row :is(a, button) { scroll-margin-top: calc(var(--nav) + var(--rail) + 10px); }
 .skip {
   position: fixed;
   top: -100px;
@@ -479,7 +481,6 @@ body:has(.player[open]) { overflow: hidden; }
   .project-row .inline-image { grid-column: 2; grid-row: 1; display: block; }
   .project-row .inline-image > img { width: 100%; max-height: calc(var(--stage) - 48px); object-fit: contain; }
   .project-row .gallery-frame { max-height: calc(var(--stage) - 100px); }
-  .project-row .gallery-controls button { scroll-margin-top: calc(var(--nav) + var(--rail)); }
   .project-row + .project-row { border-top: 1px solid var(--line); }
 }
 .gallery-controls {
