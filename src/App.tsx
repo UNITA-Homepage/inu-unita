@@ -1,5 +1,6 @@
 import { Activity, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { Home } from './Home'
@@ -173,6 +174,8 @@ export function App() {
   return (
     <>
       <Seo />
+      {/* Count route changes, including replaced articles, without counting filters or dialog state. */}
+      {import.meta.env.PROD && <Analytics route={pathname} path={pathname} />}
       <a className="skip" href="#main">본문으로 건너뛰기</a>
       <PagePosition section={section} />
       <Navigation section={section} />
