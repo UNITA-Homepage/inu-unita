@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { archivePath, pageSizes, projects, sections, stories } from './content'
+import { archivePath, pageSizes, projects, sampleMembers, sections, stories } from './content'
 
 export const origin = 'https://inu-unita.vercel.app'
 const club = '인천대학교 자율주행 및 로보틱스 동아리 UNITA'
@@ -14,6 +14,7 @@ type Page = {
   photo?: { image: string; alt: string }
   headline?: string
   collection?: boolean
+  noindex?: boolean
 }
 
 // One landing page with several scroll positions. Only its root belongs in the sitemap.
@@ -34,6 +35,12 @@ for (const section of ['news', 'project'] as const) {
     })
   }
 }
+pages.set('/members/all', {
+  title: (sampleMembers ? '부원 프로필 예시' : '전체 부원') + ' | UNITA',
+  description: club + '의 부원 소개와 관심 분야.',
+  collection: true,
+  noindex: sampleMembers,
+})
 pages.set('/footage/all', {
   title: '자율주행 및 로봇 시연 영상 | UNITA',
   description: club + '의 RoboRacer 대회 주행, ERP42 장애물 회피, 로봇팔 제어 영상 모음.',
@@ -96,6 +103,7 @@ export function Seo() {
     <>
       <title data-seo="">{title}</title>
       <meta data-seo="" name="description" content={description} />
+      {page.noindex && <meta data-seo="" name="robots" content="noindex" />}
       <link data-seo="" rel="canonical" href={url} />
       <meta data-seo="" property="og:site_name" content="UNITA" />
       <meta data-seo="" property="og:locale" content="ko_KR" />

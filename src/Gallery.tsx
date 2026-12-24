@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
+import { useSwipe } from './useSwipe'
 
 type Photo = { image: string; alt: string }
 
@@ -9,6 +10,7 @@ export function Gallery({ photos, label }: { photos: Photo[]; label: string }) {
   const [current, setCurrent] = useState(0)
   const reduce = useReducedMotion()
   const change = (delta: number) => setCurrent(value => (value + delta + photos.length) % photos.length)
+  const swipe = useSwipe(change)
   const number = (index: number) => String(index).padStart(2, '0')
 
   return (
@@ -17,7 +19,7 @@ export function Gallery({ photos, label }: { photos: Photo[]; label: string }) {
         if (event.key === 'ArrowLeft') change(-1)
         if (event.key === 'ArrowRight') change(1)
       }}>
-      <div className="gallery-frame">
+      <div className="gallery-frame" {...swipe}>
         {photos.map((photo, index) => (
           <motion.img key={photo.image} src={'/images/' + photo.image + '.webp'}
             alt={photo.alt} aria-hidden={index !== current}

@@ -26,7 +26,7 @@ function Resource({ url, label, origin }: { url: string; label: string; origin?:
   )
 }
 
-export function More({ section }: { section: 'Project' | 'News' | 'Footage' }) {
+export function More({ section }: { section: 'Members' | 'Project' | 'News' | 'Footage' }) {
   const url = '/' + section.toLowerCase()
   return (
     <Link className="more-link" to={url + '/all'} aria-label={section + ' More'}

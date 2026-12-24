@@ -5,6 +5,7 @@ import { ArrowLeftIcon } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { PauseIcon } from '@phosphor-icons/react/dist/csr/Pause'
 import { PlayIcon } from '@phosphor-icons/react/dist/csr/Play'
+import { useSwipe } from './useSwipe'
 
 type MemberReview = {
   id: string
@@ -54,6 +55,7 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
     if (!canMove) return
     setCursor(current => ({ index: (current.index + delta + count) % count, direction: delta }))
   }, [canMove, count])
+  const swipe = useSwipe(move)
 
   useEffect(() => {
     const button = pauseButton.current
@@ -100,7 +102,7 @@ export function Reviews({ reviews }: { reviews: MemberReview[] }) {
         if (event.key === 'ArrowLeft') move(-1)
         if (event.key === 'ArrowRight') move(1)
       }}>
-      <div className="review-window">
+      <div className="review-window" {...swipe}>
         <div ref={track} className="review-track" style={{ transform: leading ? offset : undefined }}>
           {reviews.map((_, slot) => {
             const review = reviews[(index + slot - leading + count) % count]

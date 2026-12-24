@@ -17,13 +17,18 @@ export function useReturnToOrigin(url: string) {
   }
 }
 
-export function ArchiveReturn({ section }: { section: 'Project' | 'News' | 'Footage' }) {
+type ArchiveSection = 'Members' | 'Project' | 'News' | 'Footage'
+
+export function ArchiveHeading({ section, title }: { section: ArchiveSection; title: string }) {
   const url = '/' + section.toLowerCase()
   const onReturn = useReturnToOrigin(url)
   return (
-    <Link to={url} onClick={onReturn} replace className="resource" aria-label={section + '로 돌아가기'}>
-      <ArrowLeftIcon aria-hidden /> {section}
-    </Link>
+    <div className="archive-heading">
+      <Link to={url} onClick={onReturn} replace className="resource" aria-label={section + '로 돌아가기'}>
+        <ArrowLeftIcon aria-hidden /> <span>{section}</span>
+      </Link>
+      <h1 id="archive-title">{title}</h1>
+    </div>
   )
 }
 

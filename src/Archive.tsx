@@ -4,7 +4,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { archivePath, pageSizes, projects, stories, teams, type Project } from './content'
 import { NotFound, StoryList } from './Pages'
-import { ArchiveReturn } from './BackLink'
+import { ArchiveHeading } from './BackLink'
 
 function ProjectGrid({ items }: { items: Project[] }) {
   const { pathname, search } = useLocation()
@@ -55,8 +55,7 @@ export function Archive({ section }: { section: 'project' | 'news' }) {
   return (
     <section className={'archive ' + (isProject ? 'project-archive' : 'news')} aria-labelledby="archive-title">
       <div className="page-width">
-        <ArchiveReturn section={title} />
-        <h1 id="archive-title">{isProject ? '전체 프로젝트' : '전체 뉴스'}</h1>
+        <ArchiveHeading section={title} title={isProject ? '전체 프로젝트' : '전체 뉴스'} />
         <nav className="archive-filter" aria-label={isProject ? '프로젝트 팀별 보기' : '뉴스 분류별 보기'}>
           {['', ...filters].map(value => (
             <Link key={value} id={'filter-' + (value || 'all')} to={url(value)} aria-current={filter === value ? 'page' : undefined}>

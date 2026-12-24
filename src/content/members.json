@@ -1,0 +1,196 @@
+{
+  "sample": false,
+  "groups": [
+    {
+      "id": "driving",
+      "title": "Team 자율주행",
+      "profiles": [
+        {
+          "id": "ko-donghyeon",
+          "name": "고동현",
+          "portrait": "ko-donghyeon.webp",
+          "portraitScale": 1.85,
+          "portraitOrigin": "17% 32%",
+          "department": "임베디드시스템공학과",
+          "interests": ["Computer Vision", "Autonomous Driving"]
+        },
+        {
+          "id": "kwak-minji",
+          "name": "곽민지",
+          "portrait": "kwak-minji.webp",
+          "portraitPosition": "50% 79%",
+          "portraitScale": 1.26,
+          "portraitOrigin": "30% 40%",
+          "department": "임베디드시스템공학과",
+          "interests": ["Embedded System", "Autonomous Driving"]
+        },
+        {
+          "id": "gil-sunhyeong",
+          "name": "길순형",
+          "portrait": "gil-sunhyeong.webp",
+          "department": "전기공학과",
+          "interests": ["제어공학", "자율주행"]
+        },
+        {
+          "id": "kim-doyeong",
+          "name": "김도영",
+          "portrait": "kim-doyeong.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["자율주행"]
+        },
+        {
+          "id": "kim-minseong",
+          "name": "김민성",
+          "portrait": "kim-minseong.webp",
+          "department": "전기공학과",
+          "interests": ["제어 알고리즘"]
+        },
+        {
+          "id": "kim-yeonggyu",
+          "name": "김영규",
+          "portrait": "kim-yeonggyu.webp",
+          "department": "전기공학과",
+          "interests": ["자율주행"]
+        },
+        {
+          "id": "nam-seunggyu",
+          "name": "남승규",
+          "portrait": "nam-seunggyu.webp",
+          "department": "전기공학과",
+          "interests": ["자율주행"]
+        },
+        {
+          "id": "nam-junhyeon",
+          "name": "남준현",
+          "portrait": "nam-junhyeon.webp",
+          "department": "정보통신공학과",
+          "interests": ["SLAM & Navigation"]
+        },
+        {
+          "id": "park-seeun",
+          "name": "박세은",
+          "portrait": "park-seeun.webp",
+          "portraitScale": 1.14,
+          "department": "컴퓨터공학과",
+          "interests": ["컴퓨터 비전", "자율주행 인지"]
+        },
+        {
+          "id": "park-siu",
+          "name": "박시우",
+          "portrait": "park-siu.webp",
+          "department": "임베디드시스템공학과(학사 졸)\n지능형반도체공학과(석사 재학)",
+          "interests": ["자율주행", "비주얼 오도메트리", "로보틱스"]
+        },
+        {
+          "id": "lee-dabin",
+          "name": "이다빈",
+          "portrait": "lee-dabin.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["자율주행", "전장 시스템 개발"]
+        },
+        {
+          "id": "im-sanghyeon",
+          "name": "임상현",
+          "portrait": "im-sanghyeon.webp",
+          "department": "전기공학과",
+          "interests": ["자율주행", "로보틱스"]
+        },
+        {
+          "id": "jang-donghyeok",
+          "name": "장동혁",
+          "portrait": "jang-donghyeok.webp",
+          "department": "컴퓨터공학부",
+          "interests": ["자율주행"]
+        },
+        {
+          "id": "jeong-gyumin",
+          "name": "정규민",
+          "portrait": "jeong-gyumin.webp",
+          "department": "주전공: 전기공학과 / 부전공: 미래자동차",
+          "interests": ["Data-driven control", "Secure control systems", "Multi-agent systems"]
+        }
+      ]
+    },
+    {
+      "id": "manipulation",
+      "title": "Team 로봇팔",
+      "profiles": [
+        {
+          "id": "kang-minsu",
+          "name": "강민수",
+          "portrait": "kang-minsu.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["피지컬 AI"]
+        },
+        {
+          "id": "park-kangmin",
+          "name": "박강민",
+          "portrait": "park-kangmin.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["Physical AI", "로봇 매니퓰레이션", "모방학습"]
+        },
+        {
+          "id": "park-jaeyeol",
+          "name": "박재열",
+          "portrait": "park-jaeyeol.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["Physical AI", "Robotics"]
+        },
+        {
+          "id": "bong-jina",
+          "name": "봉진아",
+          "portrait": "bong-jina.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["강화학습", "휴머노이드", "제어공학"]
+        },
+        {
+          "id": "yoon-junseo",
+          "name": "윤준서",
+          "portrait": "yoon-junseo.webp",
+          "department": "정보통신공학과",
+          "interests": ["모방학습", "매니퓰레이터", "협동 로봇"]
+        },
+        {
+          "id": "lee-gyeongyun",
+          "name": "이경윤",
+          "portrait": "lee-gyeongyun.webp",
+          "department": "정보통신공학과",
+          "interests": ["Robot Manipulation", "Imitation Learning/VLA", "MCU-based Control"]
+        }
+      ]
+    },
+    {
+      "id": "alumni",
+      "title": "졸업생",
+      "profiles": [
+        {
+          "id": "kim-hyeongjin",
+          "name": "김형진",
+          "portrait": "kim-hyeongjin.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["Intelligent Robotics", "Reinforcement Learning"],
+          "role": "유니타 2기 회장"
+        },
+        {
+          "id": "lee-wonjong",
+          "name": "이원종",
+          "portrait": "lee-wonjong.webp",
+          "department": "임베디드시스템공학과",
+          "interests": ["Autonomous Driving", "Optimal Control"],
+          "affiliation": "한국생산기술연구원"
+        },
+        {
+          "id": "han-juhyeong",
+          "name": "한주형",
+          "portrait": "han-juhyeong.webp",
+          "portraitScale": 2.45,
+          "portraitOrigin": "50% 43%",
+          "department": "임베디드시스템공학과",
+          "interests": ["Autonomous Driving System", "Perception", "Multi-sensor fusion"],
+          "affiliation": "Hyundai Motor Company R&D",
+          "role": "유니타 3기 회장"
+        }
+      ]
+    }
+  ]
+}

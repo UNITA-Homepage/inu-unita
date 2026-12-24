@@ -4,14 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/:section(people|project|news|footage|apply).html", "destination": "/:section", "permanent": true },
+    { "source": "/:section(people|members|project|news|footage|apply).html", "destination": "/:section", "permanent": true },
+    { "source": "/members/all.html", "destination": "/members/all", "permanent": true },
     { "source": "/:section(project|news|footage)/:slug([a-z0-9-]+).html", "destination": "/:section/:slug", "permanent": true },
     { "source": "/:section(project|news)/all/page/:page([0-9]+).html", "destination": "/:section/all/page/:page", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/project/manipulation", "destination": "/project/pouring", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/:section(people|project|news|footage|apply)", "destination": "/:section.html" },
+    { "source": "/:section(people|members|project|news|footage|apply)", "destination": "/:section.html" },
+    { "source": "/members/all", "destination": "/members/all.html" },
     { "source": "/:section(project|news|footage)/:slug([a-z0-9-]+)", "destination": "/:section/:slug.html" },
     { "source": "/:section(project|news)/all/page/:page([0-9]+)", "destination": "/:section/all/page/:page.html" }
   ]

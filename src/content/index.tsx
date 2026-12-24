@@ -1,4 +1,5 @@
 import news from './news.json'
+import memberData from './members.json'
 import projectData from './projects.json'
 import site from './site.json'
 
@@ -27,8 +28,29 @@ export type Story = {
   related?: string
 }
 
-export const sections = ['Home', 'People', 'Project', 'News', 'Footage', 'Apply']
+export type Member = {
+  id: string
+  name: string
+  department: string
+  interests: string[]
+  portrait?: string
+  portraitPosition?: string
+  portraitScale?: number
+  portraitOrigin?: string
+  affiliation?: string
+  role?: string
+}
+
+export const sections = ['Home', 'People', 'Members', 'Project', 'News', 'Footage', 'Apply']
 export const pageSizes = { news: 8, project: 6 }
+
+export const sampleMembers = memberData.sample
+type MemberGroup = { id: string; title: string; label: string; profiles: Member[] }
+export const memberGroups: MemberGroup[] = memberData.groups.map(group => ({
+  ...group,
+  label: group.title.replace(/^Team /, ''),
+  profiles: [...group.profiles].sort((a, b) => a.name.localeCompare(b.name, 'ko')),
+}))
 
 export function archivePath(section: keyof typeof pageSizes, page: number) {
   return '/' + section + '/all' + (page > 1 ? '/page/' + page : '')

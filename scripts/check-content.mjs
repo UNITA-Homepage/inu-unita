@@ -5,6 +5,7 @@ const site = read('site')
 const projects = read('projects')
 const news = read('news')
 const people = read('people')
+const members = read('members')
 const footage = read('footage')
 
 function check(condition, message) {
@@ -23,7 +24,7 @@ function ids(items, field, file, reserved) {
   return used
 }
 
-const sections = ['main', 'home', 'project', 'people', 'news', 'footage', 'apply']
+const sections = ['main', 'home', 'people', 'members', 'project', 'news', 'footage', 'apply']
 const projectIds = ids(projects, 'id', 'projects.json', ['all', 'simulation', 'manipulation', ...sections])
 const slugs = ids(news, 'slug', 'news.json', ['all'])
 check(slugs.size, '홈의 최근 소식에 표시할 뉴스가 필요합니다.')
@@ -71,6 +72,21 @@ for (const story of news) {
 }
 
 ids(people.reviews, 'id', 'people.json', [...sections, ...projectIds])
+check(typeof members.sample === 'boolean' && members.groups?.length, 'members.json의 sample과 groups를 확인하세요.')
+ids(members.groups, 'id', 'members.json', ['all'])
+for (const group of members.groups) {
+  check(group.title?.trim() && group.profiles?.length, group.id + '의 그룹 이름과 부원 명단을 확인하세요.')
+}
+const profiles = members.groups.flatMap(group => group.profiles)
+ids(profiles, 'id', 'members.json', [])
+for (const member of profiles) {
+  const { id, name, department, interests, portrait } = member
+  check(name?.trim() && department?.trim(), id + '의 이름과 학과를 입력하세요.')
+  check(Array.isArray(interests) && interests.length && interests.every(topic => topic.trim())
+    && new Set(interests).size === interests.length, id + '의 관심 분야를 확인하세요.')
+  check(members.sample || !id.startsWith('sample-'), '공개 전에 예시 프로필을 삭제하세요. ' + id)
+  if (portrait) check(existsSync('public/images/members/' + portrait), id + ' 부원 사진을 찾을 수 없습니다.')
+}
 ids(footage, 'id', 'footage.json', ['unita-driving'])
 for (const clip of footage) {
   check(clip.title?.trim() && Number.isInteger(clip.seconds) && clip.seconds > 0, clip.id + '의 영상 제목과 재생 시간을 확인하세요.')
@@ -85,4 +101,4 @@ for (const review of people.reviews) {
 }
 for (const group of people.groups) link(group.link, group.title)
 for (const item of people.photos) photo(item, 'People')
-console.log('콘텐츠 검사 통과 | Project ' + projects.length + '개, News ' + news.length + '건, Footage ' + footage.length + '편')
+console.log('콘텐츠 검사 통과 | Members ' + profiles.length + '명, Project ' + projects.length + '개, News ' + news.length + '건, Footage ' + footage.length + '편')

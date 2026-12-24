@@ -5,8 +5,8 @@ import { App } from './App'
 import { origin, pages, sectionPaths } from './Seo'
 
 export { origin }
-export const canonicalPaths = [...pages.keys()]
-export const paths = [...canonicalPaths, ...sectionPaths.filter(path => path !== '/home'), '/404']
+export const canonicalPaths = [...pages.keys()].filter(path => !pages.get(path)?.noindex)
+export const paths = [...pages.keys(), ...sectionPaths.filter(path => path !== '/home'), '/404']
 
 export function renderPage(path: string) {
   return renderToString(

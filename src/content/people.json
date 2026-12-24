@@ -46,13 +46,14 @@
       "portrait": "hyundai-alumnus.webp",
       "portraitScale": 2.7,
       "portraitOrigin": "50% 43%",
-      "affiliation": "현대자동차 연구원",
+      "affiliation": "현대자동차 연구원 / 유니타 3기 회장",
       "quote": "UNITA 회장과 인지팀장을 맡으며 센서 융합과 장애물 인지 기술을 실제 차량에 적용했습니다. 국내외 대회에서는 주행 문제의 원인을 찾아 알고리즘을 개선했습니다. 이 경험이 현대자동차 R&D 자율주행/자율주차 설계 및 시스템 개발 직무에 합격하는 데 큰 도움이 됐습니다."
     },
     {
       "id": "hanyang-alumnus",
       "author": "김형진",
       "portrait": "hanyang-alumnus.jpg",
+      "affiliation": "유니타 2기 회장",
       "quote": "UNITA 회장과 자율주행팀 리더로 활동했습니다. 로보컵에서는 팀장으로서 동료들과 함께 로봇의 자율주행, 물체 인식, 정밀 조작을 구현해 2026년 스마트 제조 부문 세계 1위에 올랐습니다. 이 경험을 바탕으로 강화학습과 지능형 로보틱스를 연구하고 있습니다."
     },
     {

@@ -3,7 +3,10 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigationType } from 'r
 import { Analytics } from '@vercel/analytics/react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
+import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
+import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { Home } from './Home'
+import { Members, MembersArchive } from './Members'
 import { Footage, FootageArchive } from './Footage'
 import { Video } from './Video'
 import { featuredProjects, projects, projectPath, sections } from './content'
@@ -35,9 +38,25 @@ function PagePosition({ section }: { section?: string }) {
       target.focus({ preventScroll: true })
     }
 
+    // Web fonts can rewrap earlier stories after a direct section link has landed.
+    // Correct that initial offset only while the reader hasn't started interacting.
+    const landing = new AbortController()
+    if (!saved && section && section !== 'Home') {
+      const cancel = () => landing.abort()
+      for (const type of ['pointerdown', 'wheel', 'keydown', 'touchstart']) {
+        window.addEventListener(type, cancel, { passive: true, signal: landing.signal })
+      }
+      document.fonts.ready.then(() => {
+        if (!landing.signal.aborted && document.activeElement === target) target.scrollIntoView({ behavior: 'instant' })
+        cancel()
+      })
+    }
     const position = { top: window.scrollY, focus: saved?.focus }
-    positions.current.set(key, position)
-    const rememberScroll = () => { position.top = window.scrollY }
+    // A newly mounted route has no history to restore until it scrolls or follows a link.
+    const rememberScroll = () => {
+      position.top = window.scrollY
+      positions.current.set(key, position)
+    }
     const rememberLink = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a') : null
       if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -48,6 +67,7 @@ function PagePosition({ section }: { section?: string }) {
     window.addEventListener('scroll', rememberScroll, { passive: true })
     document.addEventListener('click', rememberLink, true)
     return () => {
+      landing.abort()
       window.removeEventListener('scroll', rememberScroll)
       document.removeEventListener('click', rememberLink, true)
     }
@@ -58,10 +78,22 @@ function PagePosition({ section }: { section?: string }) {
 
 function Navigation({ section }: { section?: string }) {
   const [active, setActive] = useState(section ?? '')
+  const menu = useRef<HTMLDialogElement>(null)
   const [overlay, setOverlay] = useState(section === 'Home')
   const location = useLocation()
   const action = useNavigationType()
   const reduce = useReducedMotion()
+
+  useLayoutEffect(() => {
+    const dialog = menu.current!
+    const desktop = window.matchMedia('(min-width: 821px)')
+    const close = () => dialog.close()
+    desktop.addEventListener('change', close)
+    return () => {
+      close()
+      desktop.removeEventListener('change', close)
+    }
+  }, [location])
 
   useLayoutEffect(() => {
     if (!section) {
@@ -74,15 +106,29 @@ function Navigation({ section }: { section?: string }) {
     // Highlight its section until the reader starts scrolling again.
     const restoredTop = window.scrollY
     const focused = document.activeElement
-    let restored = action === 'POP' && focused?.matches('a')
-      ? sections.find((_, index) => nodes[index]?.contains(focused))
-      : undefined
+    // On tall screens the last two sections can share the bottom scroll position.
+    const restoredLink = action === 'POP' && focused?.matches('a')
+    let restored = sections.find((_, index) =>
+      nodes[index] === focused || (restoredLink && nodes[index]?.contains(focused)))
+    let width = window.innerWidth
+    let aligned: HTMLElement | null = null
     const update = () => {
+      // Keep a section aligned on rotation. Leave mid-section reading positions alone.
+      if (width !== window.innerWidth) {
+        width = window.innerWidth
+        aligned?.scrollIntoView({ behavior: 'instant' })
+      }
       const marker = window.innerHeight * .37
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let section = 'Home'
+      aligned = null
       nodes.forEach((node, i) => {
-        if (node && node.getBoundingClientRect().top <= marker) section = sections[i]
+        if (!node) return
+        const top = node.getBoundingClientRect().top
+        if (top <= marker) section = sections[i]
+        if (top >= 0 && top < marker && Math.abs(top - parseFloat(getComputedStyle(node).scrollMarginTop)) < 2) {
+          aligned = node
+        }
       })
       if (Math.abs(window.scrollY - restoredTop) > 1) restored = undefined
       setActive(restored ?? (atBottom ? sections[sections.length - 1] : section))
@@ -97,22 +143,33 @@ function Navigation({ section }: { section?: string }) {
     }
   }, [location, action, section])
 
+  const links = (mobile = false) => sections.map(name => (
+    <Link key={name} to={name === 'Home' ? '/' : '/' + name.toLowerCase()}
+      onClick={mobile ? () => menu.current?.close() : undefined}
+      replace={!section} aria-current={active === name ? 'location' : undefined}>
+      {name}
+      {!mobile && active === name && <motion.span layoutId="section-indicator" className="indicator"
+        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 390, damping: 34 }} />}
+    </Link>
+  ))
   return (
     <motion.header layoutRoot className={overlay ? 'masthead overlay' : 'masthead'}>
       <Link to="/" replace={!section} aria-label="UNITA 홈" className="brand">
         <img src="/images/logo.webp" alt="UNITA" width="1838" height="424" />
       </Link>
-      <nav aria-label="주 메뉴">
-        {sections.map(name => (
-          <Link key={name} to={name === 'Home' ? '/' : '/' + name.toLowerCase()}
-            replace={!section}
-            aria-current={active === name ? 'location' : undefined}>
-            {name}
-            {active === name && <motion.span layoutId="section-indicator" className="indicator"
-              transition={reduce ? {duration: 0} : {type: 'spring', stiffness: 390, damping: 34}} />}
-          </Link>
-        ))}
-      </nav>
+      <nav className="desktop-nav" aria-label="주 메뉴">{links()}</nav>
+      <button type="button" className="menu-trigger" aria-label="메뉴 열기" aria-haspopup="dialog"
+        onClick={() => menu.current?.showModal()}>
+        {active} <ListIcon aria-hidden />
+      </button>
+      <dialog className="mobile-menu" ref={menu} aria-label="메뉴"
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
+        <div className="menu-bar">
+          <img src="/images/logo.webp" alt="UNITA" width="130" height="30" />
+          <button type="button" aria-label="메뉴 닫기" onClick={() => menu.current?.close()}><XIcon aria-hidden /></button>
+        </div>
+        <nav aria-label="주 메뉴">{links(true)}</nav>
+      </dialog>
     </motion.header>
   )
 }
@@ -156,6 +213,7 @@ function Landing() {
     <>
       <div id="home" tabIndex={-1}><Home /></div>
       <People />
+      <Members />
       <Projects />
       <News />
       <Footage />
@@ -184,6 +242,7 @@ export function App() {
           <Landing />
         </Activity>
         {!section && <Routes>
+          <Route path="/members/all" element={<MembersArchive />} />
           <Route path="/footage/all" element={<FootageArchive />} />
           <Route path="/news/all" element={<Archive section="news" />} />
           <Route path="/news/all/page/:page" element={<Archive section="news" />} />
@@ -202,6 +261,11 @@ export function App() {
           <Link to="/" aria-label="맨 위로"><img src="/images/logo.webp" alt="UNITA" width="130" height="30" /></Link>
           <p>인천대 자율주행 동아리 UNITA</p>
         </div>
+        <nav className="footer-nav" aria-label="하단 메뉴">
+          {sections.map(name => (
+            <Link key={name} to={name === 'Home' ? '/' : '/' + name.toLowerCase()} replace={!section}>{name}</Link>
+          ))}
+        </nav>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm">
           <p lang="en">© 2026 UNITA. All rights reserved.</p>
           <a className="site-credit" href="https://github.com/coldmans" target="_blank" rel="noopener noreferrer">
