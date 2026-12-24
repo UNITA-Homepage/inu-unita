@@ -1121,9 +1121,9 @@ footer { color: #596170; padding-block: 36px; font-size: 15px; }
   .people-heading { display: block; margin-bottom: 12px; }
   .destinations { justify-content: space-between; margin-top: 10px; border-block: 1px solid var(--line); gap: 0; }
   .destinations h3 { padding-right: 3vw; font-size: 13px; }
-  .destinations ul { justify-content: space-between; flex: 1; gap: 3vw; padding-left: 3vw; min-height: 42px; }
-  .destinations img { width: min(17vw, 94px); }
-  .destinations li + li img { width: min(21vw, 116px); }
+  .destinations ul { justify-content: space-evenly; flex: 1; gap: 3vw; min-height: 42px; }
+  .destinations img { width: min(21vw, 94px); }
+  .destinations li + li img { width: min(25vw, 116px); }
   .reviews { padding-bottom: 6px; margin-bottom: 14px; }
   .reviews figure { grid-template-columns: clamp(54px, 15vw, 76px) 1fr; gap: 10px 12px; }
   .reviews .portrait { aspect-ratio: 1; }
